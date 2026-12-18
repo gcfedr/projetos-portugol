@@ -1,12 +1,12 @@
 # 🏦 Sistema Bancário — Portugol/VisuAlg
 
-> Projeto desenvolvido em Portugol/VisuAlg como projeto de portfólio após a conclusão do curso de Algoritmos do Canal Curso em Vídeo.
+> Projeto de portfólio desenvolvido após a conclusão do curso de Algoritmos do Curso em Vídeo.
 
 ---
 
 ## 📋 Descrição
 
-Sistema bancário simulado em console, desenvolvido inteiramente em lógica de programação com Portugol/VisuAlg. O projeto aplica conceitos fundamentais como vetores paralelos, estruturas de repetição, estruturas de decisão e organização modular de código.
+Simulador de operações bancárias em Portugol para o VisuAlg. Os dados ficam na memória até o programa ser encerrado. Use apenas dados fictícios.
 
 ---
 
@@ -15,15 +15,15 @@ Sistema bancário simulado em console, desenvolvido inteiramente em lógica de p
 ### Menu Principal
 - **Criar Conta** — cadastro de novos clientes com nome, CPF e senha
 - **Acessar Conta** — login com número da conta e senha
-- **Relatório Geral** — painel administrativo com dados de todos os clientes
+- **Relatório Geral** — consulta disponível no menu principal, sem exigir login
 - **Sair** — encerra o sistema com mensagem de despedida
 
 ### Menu da Conta (área logada)
 - **Ver Saldo** — exibe o saldo atual da conta
 - **Depositar** — adiciona valor ao saldo da conta
 - **Sacar** — retira valor do saldo com validação de saldo suficiente
-- **Transferir** — transfere valor entre contas com validações completas
-- **Extrato** — exibe total de saques, depósitos e transferências realizados na sessão
+- **Transferir** — transfere valor entre contas após verificar o destino e o saldo disponível
+- **Extrato** — mostra o saldo atual e a quantidade de saques, depósitos e transferências efetuados desde o último login
 
 ### Relatório Geral
 - Lista nome, CPF e saldo de todos os clientes
@@ -34,15 +34,15 @@ Sistema bancário simulado em console, desenvolvido inteiramente em lógica de p
 
 ---
 
-## 🛡️ Validações Implementadas
+## 🛡️ Validações e limites da versão 3
 
-- Conta inexistente no login
-- Senha incorreta no login
-- Saldo insuficiente no saque
-- Saldo insuficiente na transferência
-- Conta destino inexistente na transferência
-- Transferência para a própria conta bloqueada
-- Opção inválida nos menus
+- O sistema avisa quando a conta informada no login não existe, mas não verifica novamente o segundo número digitado.
+- Se a senha estiver incorreta, o programa pede outra senha e volta ao menu principal sem conferir a segunda tentativa.
+- Saques e transferências acima do saldo disponível são recusados. O programa ainda aceita valores negativos.
+- Se o destino não existir ou for a própria conta, o programa pede outro número e encerra a operação. Para transferir, selecione a opção novamente.
+- Os menus avisam quando a opção é inválida.
+- Os vetores comportam 50 contas. O cadastro ainda não verifica esse limite.
+- Crie pelo menos uma conta antes de abrir o relatório geral para evitar uma divisão por zero.
 
 ---
 
@@ -60,14 +60,16 @@ O sistema utiliza **vetores paralelos** onde cada índice representa um cliente:
 
 ---
 
-## 🖥️ Como Rodar no VisuAlg
+## 🖥️ Como executar no VisuAlg
 
-1. Baixe e instale o **VisuAlg** — [visualg.software.inf.br](http://visualg3.com.br/)
-2. Faça o download do arquivo `Projeto03.alg` deste repositório
-3. Abra o VisuAlg
-4. Clique em **Arquivo → Abrir** e selecione o arquivo `Projeto03.alg`
-5. Clique em **Executar → Executar** ou pressione **F9**
-6. Interaja com o sistema pelo console
+1. Abra [PROJETO03.ALG](./PROJETO03.ALG) e clique em **Download raw file** para baixar o código.
+2. No VisuAlg, escolha **Arquivo → Abrir** e selecione o arquivo baixado.
+3. Pressione **F9** para executar.
+4. Escolha **1** para criar uma conta com dados fictícios. Anote o número gerado e use a opção **2** para entrar com sua senha numérica.
+
+Para testar uma transferência, crie duas contas e faça um depósito na conta de origem.
+
+Versões anteriores — [PROJETO01.ALG](./PROJETO01.ALG) · [PROJETO02.ALG](./PROJETO02.ALG)
 
 ---
 
